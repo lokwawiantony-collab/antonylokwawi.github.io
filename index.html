@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Antony Lokwawi — Civil Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --concrete: #1a1a1a;
+    --steel: #2c2c2c;
+    --rust: #c0392b;
+    --amber: #e67e22;
+    --sand: #f5f0e8;
+    --fog: #8a8a8a;
+    --beam: #f0c040;
+    --white: #fafafa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--concrete);
+    color: var(--sand);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%231a1a1a'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23ffffff08'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(26,26,26,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #ffffff10;
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.1em;
+    color: var(--beam);
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--beam); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, #f0c040 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, #f0c040 60px);
+  }
+
+  .hero-accent {
+    position: absolute;
+    right: -80px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c0392b18 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px; height: 2px;
+    background: var(--rust);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 0.3rem;
+  }
+  h1 span { color: var(--beam); }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    letter-spacing: 0.12em;
+    color: var(--fog);
+    margin-bottom: 2rem;
+  }
+
+  .hero-bio {
+    font-size: 1rem;
+    color: #c8c0b0;
+    max-width: 460px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--rust);
+    color: #fff;
+    padding: 0.85rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #a93226; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--sand);
+    padding: 0.85rem 2rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid #ffffff30;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--beam); color: var(--beam); }
+
+  /* Hero right — stats */
+  .hero-stats {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #ffffff12;
+    border: 1px solid #ffffff12;
+    align-self: center;
+    max-width: 420px;
+    margin-left: auto;
+  }
+  .stat-cell {
+    background: var(--steel);
+    padding: 2rem 1.8rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .stat-cell:nth-child(1) { animation-delay: 0.2s; }
+  .stat-cell:nth-child(2) { animation-delay: 0.35s; }
+  .stat-cell:nth-child(3) { animation-delay: 0.5s; }
+  .stat-cell:nth-child(4) { animation-delay: 0.65s; }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--beam);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fog);
+    margin-top: 0.4rem;
+    display: block;
+  }
+
+  /* ── SECTION BASE ── */
+  section { position: relative; z-index: 1; }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--rust);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 3rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ffffff20, transparent);
+    margin: 0;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--steel); }
+
+  .exp-grid { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid #ffffff0e;
+    animation: fadeUp 0.6s ease both;
+  }
+  .exp-item:first-child { padding-top: 0; }
+
+  .exp-meta {}
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--beam);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .exp-company {
+    font-size: 0.85rem;
+    color: var(--fog);
+    line-height: 1.4;
+  }
+
+  .exp-body {}
+  .exp-role {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .exp-duties {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .exp-duties li {
+    font-size: 0.9rem;
+    color: #b8b0a0;
+    padding-left: 1.2rem;
+    position: relative;
+  }
+  .exp-duties li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--rust);
+    font-size: 0.7rem;
+    top: 0.22em;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--concrete); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1px;
+    background: #ffffff10;
+    border: 1px solid #ffffff10;
+  }
+
+  .skill-card {
+    background: var(--concrete);
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+  .skill-card:hover { background: #242424; }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .skill-desc {
+    font-size: 0.83rem;
+    color: var(--fog);
+    line-height: 1.6;
+  }
+
+  .skill-bar-wrap {
+    margin-top: 1rem;
+    height: 3px;
+    background: #ffffff15;
+  }
+  .skill-bar {
+    height: 100%;
+    background: var(--rust);
+    transition: width 1.2s ease;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--steel); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: #ffffff10;
+  }
+
+  .edu-card {
+    background: var(--steel);
+    padding: 2.5rem;
+    border-left: 3px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .edu-card:hover { border-left-color: var(--beam); }
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--beam);
+    margin-bottom: 0.6rem;
+    display: block;
+  }
+  .edu-degree {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+    line-height: 1.15;
+  }
+  .edu-school {
+    font-size: 0.85rem;
+    color: var(--fog);
+    margin-bottom: 0.5rem;
+  }
+  .edu-grade {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    background: var(--rust);
+    color: #fff;
+    padding: 0.2rem 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--concrete); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-blurb {
+    font-size: 1.05rem;
+    color: #b8b0a0;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--sand);
+    font-size: 0.95rem;
+    transition: color 0.3s;
+  }
+  .contact-item:hover { color: var(--beam); }
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: var(--steel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    border: 1px solid #ffffff10;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-form input,
+  .contact-form textarea {
+    background: var(--steel);
+    border: 1px solid #ffffff12;
+    color: var(--sand);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 1rem 1.2rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: vertical;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--beam); }
+  .contact-form textarea { min-height: 130px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111;
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ffffff0a;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: var(--beam);
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--fog);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-content { animation: fadeUp 0.9s ease both; }
+  .hero-tag     { animation: fadeUp 0.7s ease both; }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  [data-reveal].visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 820px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+    .hero-stats { max-width: 100%; margin-left: 0; }
+    .section-inner { padding: 4rem 1.5rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">A.LOKWAWI</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Based in Nairobi, Kenya</div>
+    <h1>ANTONY<br/><span>LOK</span>WAWI</h1>
+    <div class="hero-title">Graduate Civil Engineer</div>
+    <p class="hero-bio">
+      Results-driven Civil Engineer specialising in construction supervision, structural analysis, and technical drawing interpretation. Currently serving as Site Engineer at SACCI Civil &amp; Construction Company, delivering projects to specification with precision and zero compromise on safety.
+    </p>
+    <div class="hero-cta">
+      <a href="mailto:Lokwawiantony@gmail.com" class="btn-primary">Hire Me</a>
+      <a href="https://linkedin.com/in/antonylokwawi-2a1316218" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-cell">
+      <span class="stat-num">2+</span>
+      <span class="stat-label">Years On-Site</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Organisations</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">BSc</span>
+      <span class="stat-label">Civil Engineering</span>
+    </div>
+    <div class="stat-cell">
+      <span class="stat-num">B+</span>
+      <span class="stat-label">KCSE Grade</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label" data-reveal>Professional Experience</div>
+    <h2 data-reveal>FIELD<br/>RECORD</h2>
+
+    <div class="exp-grid">
+
+      <div class="exp-item" data-reveal>
+        <div class="exp-meta">
+          <span class="exp-date">Jan 2026 — Present</span>
+          <div class="exp-company">SACCI Civil &amp; Construction Company<br/>Kisii, Kenya</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Site Engineer</div>
+          <ul class="exp-duties">
+            <li>Setting out and level control by interpreting drawings and transferring design coordinates to site</li>
+            <li>Supervise daily construction activities to ensure execution per specifications and project schedule</li>
+            <li>Maintain strict quality control by inspecting materials and workmanship</li>
+            <li>Enforce health and safety regulations — risk identification and protective measures</li>
+            <li>Coordinate with engineers, architects, and site teams; prepare progress reports</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item" data-reveal>
+        <div class="exp-meta">
+          <span class="exp-date">Jan 2024 — Apr 2024</span>
+          <div class="exp-company">KeNHA Upper Eastern Region<br/>Isiolo, Kenya</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Trainee Civil Engineer</div>
+          <ul class="exp-duties">
+            <li>Assessed and identified road defects: potholes, cracks, and erosion</li>
+            <li>Supervised patching, sealing, and resurfacing works</li>
+            <li>Coordinated drainage maintenance — culverts and ditches</li>
+            <li>Monitored road markings and signage compliance</li>
+            <li>Oversaw compaction and grading of gravel roads</li>
+            <li>Conducted site inspections and prepared maintenance reports</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item" data-reveal>
+        <div class="exp-meta">
+          <span class="exp-date">Jan 2023 — Apr 2023</span>
+          <div class="exp-company">KeRRA Kisii Region<br/>Kisii, Kenya</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-role">Trainee Civil Engineer</div>
+          <ul class="exp-duties">
+            <li>Topographic and leveling surveys using total station and GPS</li>
+            <li>Setting out alignments and reference points</li>
+            <li>Testing of soil, concrete, aggregates, and asphalt</li>
+            <li>Preparation of lab reports and quality control documentation</li>
+            <li>Site inspections for material and workmanship compliance</li>
+            <li>Monitoring safety and specification adherence on-site</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label" data-reveal>Capabilities</div>
+    <h2 data-reveal>CORE<br/>SKILLS</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">🏗️</span>
+        <div class="skill-name">Construction Supervision</div>
+        <div class="skill-desc">Daily site management, scheduling, quality assurance, and contractor coordination.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">📐</span>
+        <div class="skill-name">Technical Drawing</div>
+        <div class="skill-desc">Interpretation and execution of architectural, structural, and civil engineering drawings.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">💻</span>
+        <div class="skill-name">AutoCAD &amp; ArchiCAD</div>
+        <div class="skill-desc">2D drafting, design coordination, and site layout preparation using industry-standard software.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">🧱</span>
+        <div class="skill-name">Structural Analysis</div>
+        <div class="skill-desc">Load calculations, material selection, and structural compliance with engineering standards.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">🛡️</span>
+        <div class="skill-name">Health &amp; Safety</div>
+        <div class="skill-desc">Risk identification, PPE enforcement, and compliance with site safety regulations.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:87%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">📊</span>
+        <div class="skill-name">Surveying &amp; Setting Out</div>
+        <div class="skill-desc">Total station and GPS-based topographic surveys, leveling, and alignment setting.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">🔬</span>
+        <div class="skill-name">Materials Testing</div>
+        <div class="skill-desc">Soil, concrete, aggregate, and asphalt testing with laboratory report preparation.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:83%"></div></div>
+      </div>
+      <div class="skill-card" data-reveal>
+        <span class="skill-icon">🤝</span>
+        <div class="skill-name">Team Leadership</div>
+        <div class="skill-desc">Coordinating site teams, resolving technical issues, and maintaining team performance.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label" data-reveal>Academic Background</div>
+    <h2 data-reveal>EDUCATION</h2>
+
+    <div class="edu-grid">
+      <div class="edu-card" data-reveal>
+        <span class="edu-year">2019 – 2024 · Graduated Nov 2025</span>
+        <div class="edu-degree">Bachelor of Science in Civil Engineering</div>
+        <div class="edu-school">Technical University of Mombasa, Mombasa</div>
+        <div class="edu-grade">Second Class Honours — Lower Division · Cert No. DEG 25447</div>
+      </div>
+      <div class="edu-card" data-reveal>
+        <span class="edu-year">2015 – 2018</span>
+        <div class="edu-degree">Kenya Certificate of Secondary Education</div>
+        <div class="edu-school">Sr Mary Stephen Nkoitoi Secondary School, Narok</div>
+        <div class="edu-grade">Mean Grade: B+ (Plus) · KCSE/18 3572777</div>
+      </div>
+      <div class="edu-card" data-reveal>
+        <span class="edu-year">2007 – 2014</span>
+        <div class="edu-degree">Kenya Certificate of Primary Education</div>
+        <div class="edu-school">Lorubae Primary School, Samburu</div>
+        <div class="edu-grade">Score: 279</div>
+      </div>
+      <div class="edu-card" data-reveal style="background:#1f1f1f; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:1rem; letter-spacing:0.1em; color:var(--fog); margin-bottom:1rem;">LANGUAGES</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.06em; color:var(--white); margin-bottom:0.3rem;">English</div>
+        <div style="font-size:0.8rem; color:var(--fog); margin-bottom:1.5rem;">Professional Proficiency</div>
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:0.06em; color:var(--white); margin-bottom:0.3rem;">Swahili</div>
+        <div style="font-size:0.8rem; color:var(--fog);">Native Speaker</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label" data-reveal>Get In Touch</div>
+    <h2 data-reveal>LET'S<br/>TALK</h2>
+
+    <div class="contact-grid">
+      <div data-reveal>
+        <p class="contact-blurb">
+          Open to civil engineering opportunities, site supervision roles, and collaborative construction projects across Kenya. Available for full-time positions and project-based engagements.
+        </p>
+        <div class="contact-items">
+          <a href="tel:+254758311851" class="contact-item">
+            <div class="contact-icon">📞</div>
+            <span>+254 758 311 851</span>
+          </a>
+          <a href="mailto:Lokwawiantony@gmail.com" class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <span>Lokwawiantony@gmail.com</span>
+          </a>
+          <a href="https://linkedin.com/in/antonylokwawi-2a1316218" target="_blank" class="contact-item">
+            <div class="contact-icon">in</div>
+            <span>linkedin.com/in/antonylokwawi-2a1316218</span>
+          </a>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <span>Nairobi, Kenya</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form" data-reveal>
+        <input type="text" placeholder="Your Name"/>
+        <input type="email" placeholder="Your Email"/>
+        <input type="text" placeholder="Subject"/>
+        <textarea placeholder="Your Message"></textarea>
+        <a href="mailto:Lokwawiantony@gmail.com" class="btn-primary" style="text-align:center;">Send Message</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ANTONY LOKWAWI</div>
+  <div class="footer-copy">© 2026 · Graduate Civil Engineer · Nairobi, Kenya</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Skill bar animation
+  const skillBars = document.querySelectorAll('.skill-bar');
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.width = e.target.style.width; // trigger transition
+        barObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  skillBars.forEach(bar => {
+    const w = bar.style.width;
+    bar.style.width = '0';
+    setTimeout(() => bar.style.width = w, 400);
+    barObserver.observe(bar);
+  });
+</script>
+</body>
+</html>
